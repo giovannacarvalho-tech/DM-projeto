@@ -26,7 +26,7 @@ fun CygnusApp() {
     ) { padding ->
         NavHost(navController, startDestination = "home", modifier = Modifier.padding(padding)) {
             composable("home") {
-                HomeScreen(books) { id -> navController.navigate("book/$id") }
+                HomeScreen(bookstores)
             }
             composable("search") {
                 SearchScreen(books) { id -> navController.navigate("book/$id") }
