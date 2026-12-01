@@ -1,0 +1,23 @@
+
+# Arquivos locais e chaves
+local.properties
+secrets.properties
+
+# Gradle
+.gradle/
+build/
+**/build/
+
+# Android Studio
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Kotlin
+.kotlin/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

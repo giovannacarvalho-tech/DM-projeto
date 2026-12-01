@@ -5,5 +5,8 @@ data class Bookstore(
     val name: String,
     val neighborhood: String,
     val address: String,
-    val description: String
+    val description: String,
+    val latitude: Double,
+    val longitude: Double
 )
+
