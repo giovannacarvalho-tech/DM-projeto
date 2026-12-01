@@ -6,11 +6,37 @@ import br.com.cygnus.app.model.Bookstore
  * Dados locais fictícios para desenvolver e testar a interface.
  */
 object SampleData {
+
     val bookstores = listOf(
-        Bookstore(1, "Sebo Horizonte", "Boa Vista", "Rua da Aurora, 120", "Livros usados, literatura brasileira e clássicos."),
-        Bookstore(2, " páginas & páginas", "Santo Antônio", "Rua Nova, 45", "Acervo variado de literatura, história e estudos."),
-        Bookstore(3, "Cantinho da Leitura", "Casa Amarela", "Estrada do Arraial, 800", "Um espaço para descobrir novas histórias.")
+        Bookstore(
+            id = 1,
+            name = "Sebo Horizonte",
+            neighborhood = "Boa Vista",
+            address = "Rua da Aurora, 120",
+            description = "Livros usados, literatura brasileira e clássicos.",
+            latitude = -8.0615,
+            longitude = -34.8861
+        ),
+        Bookstore(
+            id = 2,
+            name = "Páginas & Páginas",
+            neighborhood = "Santo Antônio",
+            address = "Rua Nova, 45",
+            description = "Acervo variado de literatura, história e estudos.",
+            latitude = -8.0631,
+            longitude = -34.8784
+        ),
+        Bookstore(
+            id = 3,
+            name = "Cantinho da Leitura",
+            neighborhood = "Casa Amarela",
+            address = "Estrada do Arraial, 800",
+            description = "Um espaço para descobrir novas histórias.",
+            latitude = -8.0257,
+            longitude = -34.9205
+        )
     )
+
 
     val books = listOf(
         Book(1, "Dom Casmurro", "Machado de Assis", "Literatura brasileira", 18.00, "Sebo Horizonte"),
