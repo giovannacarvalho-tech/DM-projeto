@@ -16,7 +16,6 @@ import br.com.cygnus.app.ui.screens.*
 fun CygnusApp() {
     val repository = remember { CygnusRepository() }
     val navController = rememberNavController()
-    val books = repository.getBooks()
     val bookstores = repository.getBookstores()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
     val showBottomBar = currentRoute in listOf("home", "search", "bookstores", "profile")
@@ -29,16 +28,28 @@ fun CygnusApp() {
                 HomeScreen(bookstores)
             }
             composable("search") {
-                SearchScreen(books) { id -> navController.navigate("book/$id") }
+                SearchScreen(
+                    onBookClick = { bookId ->
+                        navController.navigate("book/$bookId")
+                    }
+                )
             }
             composable("bookstores") { BookstoresScreen(bookstores) }
             composable("profile") { ProfileScreen() }
             composable(
                 route = "book/{bookId}",
-                arguments = listOf(navArgument("bookId") { type = NavType.IntType })
+                arguments = listOf(navArgument("bookId") {
+                    type = NavType.StringType
+                })
             ) { entry ->
-                val id = entry.arguments?.getInt("bookId")
-                BookDetailScreen(books.firstOrNull { it.id == id }) { navController.popBackStack() }
+                val id = entry.arguments?.getString("bookId").orEmpty()
+
+                BookDetailScreen(
+                    bookId = id,
+                    onBack = {
+                        navController.popBackStack()
+                    }
+                )
             }
         }
     }
