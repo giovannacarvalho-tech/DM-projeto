@@ -10,22 +10,36 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 
 @Composable
 fun BottomNavBar(navController: NavController) {
-    val items = listOf(BottomNavItem.Home, BottomNavItem.Search, BottomNavItem.Bookstores, BottomNavItem.Profile)
-    val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
+    val items = listOf(
+        BottomNavItem.Home,
+        BottomNavItem.Search,
+        BottomNavItem.Bookstores
+    )
+
+    val currentRoute =
+        navController.currentBackStackEntryAsState().value?.destination?.route
+
     NavigationBar {
         items.forEach { item ->
             NavigationBarItem(
                 selected = currentRoute == item.route,
                 onClick = {
                     navController.navigate(item.route) {
-                        popUpTo(navController.graph.startDestinationId) { saveState = true }
+                        popUpTo(navController.graph.startDestinationId) {
+                            saveState = true
+                        }
                         launchSingleTop = true
                         restoreState = true
                     }
                 },
-                icon = { Icon(item.icon, contentDescription = item.label) },
-                label = { Text(item.label) }
+                icon = {
+                    Icon(item.icon, contentDescription = item.label)
+                },
+                label = {
+                    Text(item.label)
+                }
             )
         }
     }
 }
+
