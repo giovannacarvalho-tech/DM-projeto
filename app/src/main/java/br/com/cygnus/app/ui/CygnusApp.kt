@@ -124,7 +124,7 @@ fun CygnusApp() {
             }
 
             composable("bookstores") {
-                BookstoresScreen(bookstores)
+                BookstoreFeedScreen()
             }
 
             composable("profile") {
