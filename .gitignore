@@ -2,6 +2,7 @@
 # Arquivos locais e chaves
 local.properties
 secrets.properties
+google-services.json
 
 # Gradle
 .gradle/
